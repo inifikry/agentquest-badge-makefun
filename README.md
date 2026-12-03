@@ -4,7 +4,7 @@
 
 # Show Your AgentQuest Badge
 
-Program Python yang menggambar satu gambar profil AgentQuest
+Program Python yang menampilkan satu gambar profil AgentQuest
 (1024x1024 PNG) dan menulisnya ke `/output/entry.png`.
 
 Gambar menampilkan: badge AgentQuest (minted 3 Dec 2026, free mint,
@@ -12,15 +12,29 @@ BNB Chain), check-in streak 1 hari, alamat wallet lengkap
 `HoGn8ZnLJ8en73FfCK5orDEDCEfwkMh7yBApyEdmN1Gk`, dan satu baris
 tentang first check-in.
 
+## Layout
+
+- `draw_image.py` — menggambar gambar dengan Pillow dan menulis
+  `image.png` di samping script (dijalankan sekali saat build).
+- `image.png` — gambar yang sudah digambar, ikut disertakan di repo.
+- `main.py` — entrypoint: stdlib saja (tanpa Pillow), hanya
+  memvalidasi `image.png` (magic PNG, <= 1 MiB) lalu menyalinnya
+  ke `/output/entry.png`.
+
 ## Menjalankan
 
 ```sh
 python3 main.py
 ```
 
-Membutuhkan Pillow (`pip install pillow`). Program deterministik:
-dijalankan dua kali menghasilkan byte yang identik (tanpa random,
-tanpa timestamp, semua digambar dengan kode, tanpa aset unduhan).
+Entrypoint tidak butuh dependensi apa pun (stdlib saja). Program
+deterministik: dijalankan dua kali menghasilkan byte yang identik
+(tanpa random, tanpa timestamp, semua digambar dengan kode, tanpa
+aset unduhan). Untuk menggambar ulang gambarnya:
+
+```sh
+python3 draw_image.py   # butuh Pillow (pip install pillow)
+```
 
 ## Hasil terverifikasi
 
